@@ -46,7 +46,7 @@ export function SiteHeader() {
   }, []);
 
   return <header className="fixed-header" ref={header}><div className="header wrap">
-    <a className="brand" href="#" aria-label={`${site.name} – Zur Startseite`}><Image className="brand-logo" src="/Logo_gruen.png" alt={site.name} width={2172} height={724} sizes="(max-width: 760px) 240px, 270px" priority /></a>
+    <a className="brand" href="#" aria-label={`${site.name} – Zur Startseite`}><Image className="brand-logo" src="/logo_gruen_weiss.png" alt={site.name} width={2172} height={724} sizes="(max-width: 760px) 240px, 270px" priority /></a>
     <nav aria-label="Hauptnavigation">{sections.map(section => <a key={section.id} href={`#${section.id}`} aria-current={active === section.id ? "location" : undefined}>{section.label}</a>)}</nav>
   </div></header>;
 }
