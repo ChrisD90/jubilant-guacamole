@@ -16,19 +16,93 @@ body{padding-top:var(--header-height)}
 .fixed-header nav a[aria-current="location"]{color:var(--accent)}
 .fixed-header nav a[aria-current="location"]:after{content:"";position:absolute;bottom:2px;left:0;right:0;height:2px;background:var(--accent);border-radius:2px}
 .skip-link{position:fixed;z-index:60}
-.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px}
-.skill-tile{min-width:0;display:flex;perspective:1200px}
-.flip-card{display:block;width:100%;border:0;padding:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
-.flip-card:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
-.flip-card-inner{display:grid;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.75,.2,1)}
-.flip-card[data-flipped="true"] .flip-card-inner{transform:rotateY(180deg)}
-.flip-face{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;min-height:340px;padding:30px;border:1px solid var(--line);border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow-wrap:anywhere}
-.flip-front{background:radial-gradient(ellipse at top right,#d2fa6912,transparent 65%),var(--panel);font-size:clamp(23px,2.3vw,31px);font-weight:700;line-height:1.2;letter-spacing:-.7px;align-items:flex-start;box-shadow:0 18px 40px #0002}
-.flip-front>span{border-left:3px solid var(--accent);padding-left:20px}
-.flip-back{transform:rotateY(180deg);background:linear-gradient(145deg,#26351b,#141c12);border-color:#677c45;gap:20px}
-.flip-back-title{font-size:18px;line-height:1.3;font-weight:700;color:var(--accent)}
-.flip-description{font-size:14px;line-height:1.8;color:#d4d9cc}
-@media(max-width:1000px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){:root{--header-height:138px}.fixed-header .header{min-height:110px}.skills-grid{gap:18px;margin-top:32px}.flip-face{padding:24px}.flip-front{font-size:24px}}
-@media(max-width:540px){.skills-grid{grid-template-columns:1fr}.flip-face{min-height:300px}}
-@media(prefers-reduced-motion:reduce){.flip-card-inner,.fixed-header nav a{transition:none}}
+/* Gemeinsamer Kachelstandard: feste Größe, kein Layoutwechsel beim Drehen. */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.tile {
+  --tile-height: 220px;
+  --tile-padding: 20px;
+  min-width: 0;
+  height: var(--tile-height);
+  perspective: 1200px;
+}
+.flip-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.flip-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.flip-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .65s cubic-bezier(.2,.75,.2,1);
+}
+.flip-card[data-flipped="true"] .flip-card-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--tile-padding);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow-wrap: break-word;
+}
+.flip-front {
+  justify-content: center;
+  background: radial-gradient(ellipse at top right,#d2fa6912,transparent 65%),var(--panel);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.5px;
+}
+.flip-front > span { border-left: 2px solid var(--accent); padding-left: 14px; }
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg,#26351b,#141c12);
+  border-color: #677c45;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #819955 #1a2416;
+  cursor: auto;
+}
+.flip-back > span { flex-shrink: 0; }
+.flip-back:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.flip-back-title { font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--accent); }
+.flip-description { font-size: 14px; line-height: 1.65; color: #d4d9cc; }
+.tile-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tile-tags > span { padding: 4px 7px; border: 1px solid #52613e; border-radius: 3px; font-size: 11px; line-height: 1.4; color: #d4d9cc; }
+.fields-invitation { margin: 22px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+@media(max-width:1000px) { .tile-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:760px) {
+  :root { --header-height:138px; }
+  .fixed-header .header { min-height:110px; }
+  .tile { --tile-height:200px; --tile-padding:18px; }
+  .tile-grid { gap:12px; margin-top:24px; }
+  .flip-front { font-size:20px; }
+}
+@media(max-width:540px) {
+  .tile-grid { grid-template-columns:1fr; }
+  .tile { --tile-height:180px; }
+}
+@media(prefers-reduced-motion:reduce) { .flip-card-inner,.fixed-header nav a { transition:none; } }
