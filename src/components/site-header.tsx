@@ -8,6 +8,7 @@ const sections = [
   { id: "faehigkeiten", label: "Fähigkeiten" },
   { id: "arbeitsfelder", label: "Arbeitsfelder" },
   { id: "kontakt", label: "Kontakt ↗" },
+  { id: "impressionen", label: "Impressionen" },
 ];
 
 export function SiteHeader() {
@@ -24,7 +25,7 @@ export function SiteHeader() {
         if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= height + 80) current = id;
       }
       // The final section can be shorter than the viewport.
-      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = "kontakt";
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = "impressionen";
       setActive(current);
     };
     const schedule = () => {

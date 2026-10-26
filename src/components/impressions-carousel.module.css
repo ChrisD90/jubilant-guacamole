@@ -1,0 +1,22 @@
+.section { padding-top: 64px; padding-bottom: 64px; border-top: 1px solid var(--line); }
+.carousel { margin-top: 36px; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 8px; }
+.track::-webkit-scrollbar { display: none; }
+.track:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
+.image { position: relative; aspect-ratio: 16 / 8; background: var(--panel); }
+.image img { object-fit: cover; }
+.caption { display: flex; justify-content: space-between; gap: 12px; padding: 20px 24px; background: var(--panel); font-size: 14px; line-height: 1.6; }
+.caption span:first-child { font-weight: 700; }
+.caption span:last-child { color: var(--muted); }
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
+.arrows,.dots { display: flex; gap: 8px; }
+.arrows button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--text); font-size: 22px; cursor: pointer; }
+.arrows button:hover { color: var(--accent); border-color: var(--accent); }
+.dots button { display: grid; place-items: center; width: 32px; height: 44px; padding: 0; background: transparent; border: 0; cursor: pointer; }
+.dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.dots button[aria-current="true"] span { width: 22px; border-radius: 5px; background: var(--accent); }
+.controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.counter { min-width: 72px; text-align: right; font-size: 12px; letter-spacing: 2px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: 11px; margin: 16px 0 0; }
+@media(max-width:760px) { .section { padding-top: 48px; padding-bottom: 48px; } .image { aspect-ratio: 16 / 9; } .caption { flex-direction: column; gap: 3px; padding: 16px; } .caption span:last-child { font-size: 12px; } .controls { gap: 8px; } .dots { gap: 0; } .counter { min-width: 58px; font-size: 11px; letter-spacing: 1px; } }

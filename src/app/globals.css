@@ -46,3 +46,5 @@ body{padding-top:var(--header-height)}
   object-fit: contain;
 }
 @media(max-width:760px) { .brand-logo { width:240px; height:80px; } }
+
+@media(max-width:760px){.header nav{flex-wrap:wrap;column-gap:18px;row-gap:0}.header nav a{font-size:11px}}

@@ -37,3 +37,9 @@ Uiverse-Elemente können einzeln als React-/Tailwind-Komponenten nach `src/compo
 Firmenname/Logo, Kontaktdaten, konkrete Leistungen, freigegebene Projektbilder und Referenzen ergänzen. Anschließend Impressum, Datenschutz und finale Metadaten erstellen. Suchmaschinenindexierung ist im Entwurf deaktiviert und muss vor Veröffentlichung bewusst aktiviert werden. Kein Kontaktformular oder Backend eingerichtet; dafür später Versanddienst und Datenschutzanforderungen festlegen.
 
 Cloud-Aufgaben verwenden den bestehenden Checkout; kein zusätzliches Git-Worktree nötig.
+
+## Impressionen
+
+Das Karussell am Seitenende verwendet `src/content/impressions.ts`. Dort Bildpfad, Alternativtext, Titel und Beschriftung pflegen. Eigene freigegebene Fotos können unter `public/impressionen/` abgelegt werden. Die SVG-Dateien sind grafische Platzhalter, keine Projektreferenzen. Nach dem Ersetzen den Platzhalterhinweis in `src/components/impressions-carousel.tsx` anpassen.
+
+Bedienung: Wischen/Scrollen, Vor-/Zurück-Buttons, direkte Bildauswahl sowie Pfeiltasten, Home und End im fokussierten Bildbereich. Kein automatischer Bildwechsel.

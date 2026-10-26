@@ -1,3 +1,4 @@
+import { ImpressionsCarousel } from "@/components/impressions-carousel";
 import { SiteHeader } from "@/components/site-header";
 import { FlipCard } from "@/components/ui/flip-card";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -33,6 +34,7 @@ export default function Home() {
         </section>
         <section id="arbeitsfelder" className="fields wrap" aria-labelledby="fields-title"><div className="section-heading"><p className="eyebrow">02 / ARBEITSFELDER</p><div><h2 id="fields-title">Andere Bühne.<br />Derselbe Anspruch.</h2><p className="section-description">Vom Corporate Event bis zum Kartenturnier: Jedes Format hat eigene Anforderungen. Ich bringe die passende Perspektive mit.</p></div></div><div className="tile-grid">{site.fields.map(field => <FlipCard key={field.number} title={field.title} description={field.description} tags={field.tags} />)}</div><p className="fields-invitation">Ihr Format ist noch nicht dabei? <a className="text-link" href="#kontakt">Lassen Sie uns über Ihre Idee sprechen ↗</a></p></section>
         <section id="kontakt" className="contact wrap" aria-labelledby="contact-title"><div><p className="eyebrow">03 / KONTAKT</p><h2 id="contact-title">Die nächste Show<br />beginnt mit einer Idee.</h2><p>Sie planen ein Event oder suchen technische Unterstützung? Erzählen Sie mir von Ihrem Vorhaben.</p></div><div className="contact-panel"><span className="service-number">FÜR DAS ERSTE GESPRÄCH</span><ul><li>Was ist geplant?</li><li>Wann und wo findet Ihr Event statt?</li><li>Welche Unterstützung brauchen Sie?</li></ul><p className="draft-note">Kontaktmöglichkeit folgt. Name, E-Mail und Telefonnummer werden noch ergänzt.</p></div></section>
+        <ImpressionsCarousel />
       </main>
       <footer className="wrap"><span>{site.name} / Planung · Video · Audio</span><span>Website-Entwurf · Impressum & Datenschutz folgen.</span></footer>
     </>
