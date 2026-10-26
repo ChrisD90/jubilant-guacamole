@@ -25,11 +25,11 @@ export function FlipCard({ title, description, tags }: FlipCardProps) {
           onClick={() => { setPinned(true); setHovered(false); }}>
           <span>{title}</span>
         </button>
-        <div className={`${styles.face} ${styles.back}`} aria-hidden={!flipped} inert={!flipped}>
+        <div className={`${styles.face} ${styles.back}`} aria-hidden={!flipped} inert={!flipped}
+          onPointerUp={event => { if (event.pointerType === "touch" || event.pointerType === "pen") { setPinned(false); setHovered(false); } }}>
           <div className={styles.backHeader}>
             <span className={styles.title}>{title}</span>
-            <button type="button" className={styles.close} aria-label={`${title}: Beschreibung schließen`}
-              onClick={() => { setPinned(false); setHovered(false); }}>×</button>
+
           </div>
           <div className={styles.description} id={`${id}-description`} role="region"
             aria-labelledby={`${id}-title`} tabIndex={flipped ? 0 : -1}>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Videotechnik & Bildregie | Live-Events",
+  title: "EvenTHpixel | Videotechnik & Bildregie",
   description: "Planung, Systemtechnik, Datenregie, LED und Streaming für Corporate Events, Kongresse, Sport, E-Sports und Trading Card Games.",
   robots: { index: false, follow: false },
 };
