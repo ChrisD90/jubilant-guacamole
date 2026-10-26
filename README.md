@@ -37,3 +37,9 @@ Uiverse-Elemente können einzeln als React-/Tailwind-Komponenten nach `src/compo
 Firmenname/Logo, Kontaktdaten, konkrete Leistungen, freigegebene Projektbilder und Referenzen ergänzen. Anschließend Impressum, Datenschutz und finale Metadaten erstellen. Suchmaschinenindexierung ist im Entwurf deaktiviert und muss vor Veröffentlichung bewusst aktiviert werden. Kein Kontaktformular oder Backend eingerichtet; dafür später Versanddienst und Datenschutzanforderungen festlegen.
 
 Cloud-Aufgaben verwenden den bestehenden Checkout; kein zusätzliches Git-Worktree nötig.
+
+## Gemeinsame Kacheln
+
+`FlipCard` in `src/components/ui/flip-card.tsx` wird für Fähigkeiten und Arbeitsfelder verwendet. `.tile-grid` definiert das responsive Raster, `.tile` ist die gemeinsame CSS-Standardklasse. Über `--tile-height` und `--tile-padding` lassen sich Größe und Innenabstand anpassen. Optional können `tags` auf der Rückseite ergänzt werden.
+
+Geschlossen: 170 px am Desktop, 128 px auf kleinen Displays. Mobil stehen zwei Kacheln nebeneinander; geöffnete Kacheln nutzen die volle Rasterbreite und wachsen mit ihrem Text. Bedienung per Hover, Antippen oder Enter/Leertaste; Escape schließt. Reduzierte Bewegung wird berücksichtigt.
