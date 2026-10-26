@@ -34,3 +34,15 @@ body{padding-top:var(--header-height)}
   .tile-grid { grid-template-columns:1fr; }
 }
 @media(prefers-reduced-motion:reduce) { .fixed-header nav a { transition:none; } }
+
+/* Original green logo: preserve its aspect ratio and provide readable contrast. */
+.brand-logo {
+  display: block;
+  width: 270px;
+  height: 90px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #fff;
+  object-fit: contain;
+}
+@media(max-width:760px) { .brand-logo { width:240px; height:80px; } }
