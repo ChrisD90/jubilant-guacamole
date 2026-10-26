@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Videotechnik für Live-Events",
-  description: "Videotechnik für Konzerte, Unternehmenspräsentationen und Live-Events. Von der Planung bis zur Umsetzung.",
+  title: "Videotechnik & Bildregie | Live-Events",
+  description: "Planung, Systemtechnik, Datenregie, LED und Streaming für Corporate Events, Kongresse, Sport, E-Sports und Trading Card Games.",
   robots: { index: false, follow: false },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
