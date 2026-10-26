@@ -26,7 +26,7 @@ export function FlipCard({ title, description, tags }: FlipCardProps) {
           <span>{title}</span>
         </button>
         <div className={`${styles.face} ${styles.back}`} aria-hidden={!flipped} inert={!flipped}
-          onPointerUp={event => { if (event.pointerType === "touch" || event.pointerType === "pen") { setPinned(false); setHovered(false); } }}>
+          onClickCapture={() => { setPinned(false); setHovered(false); }}>
           <div className={styles.backHeader}>
             <span className={styles.title}>{title}</span>
 
