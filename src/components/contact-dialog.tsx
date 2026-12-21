@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ContactForm } from "@/components/contact-form";
 
 /** Opens for any link or button marked with data-contact-open; without JavaScript those links jump to #kontakt. */
@@ -16,6 +16,13 @@ export function ContactDialog() {
   }, []);
   const close = useCallback(() => dialog.current?.close(), []);
   const markSent = useCallback(() => { sent.current = true; }, []);
+
+  // Next.js keeps left pages hidden instead of unmounting them; a modal dialog left open
+  // there would block the whole app, so close it whenever this page is hidden.
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    return () => element?.close();
+  }, []);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
