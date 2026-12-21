@@ -38,6 +38,12 @@ Firmenname/Logo, Kontaktdaten, konkrete Leistungen, freigegebene Projektbilder u
 
 Cloud-Aufgaben verwenden den bestehenden Checkout; kein zusätzliches Git-Worktree nötig.
 
+## Bilder im Hero-Karussell
+
+Bilder für das Karussell oben rechts nach `public/hero/` legen – es gelten dieselben Regeln wie bei den Impressionen (Formate, Sortierung per Dateiname, Titel aus dem Dateinamen, neu bauen nach Änderungen). Optionale Texte pro Datei in `src/content/hero.ts` (`heroTexts`). Querformat mit dem Motiv in der Bildmitte verwenden, da das Bild je nach Bildschirm beschnitten wird. Solange der Ordner leer ist, erscheinen die vier grafischen Platzhalter aus `public/hero-platzhalter/` (mit Aufschrift „PLATZHALTER“).
+
+Das Karussell wechselt alle 6 Sekunden mit Überblendung, pausiert bei Maus/Fokus und über den Pause-Button und bleibt bei „Bewegung reduzieren“ stehen. Bedienung zusätzlich über Punkte und Pfeiltasten.
+
 ## Impressionen
 
 Fotos einfach nach `public/impressionen/` legen (jpg, png, webp, avif, gif, svg). Sie erscheinen automatisch im Karussell, sortiert nach Dateiname – Reihenfolge also per Präfix steuern, z. B. `01-buehne.jpg`, `02-regie.jpg`. Der Titel wird aus dem Dateinamen gebildet (`01-hauptversammlung-2025.jpg` → „Hauptversammlung 2025“).
