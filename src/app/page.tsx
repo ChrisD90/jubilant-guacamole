@@ -1,4 +1,5 @@
 import { ImpressionsCarousel } from "@/components/impressions-carousel";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { FlipCard } from "@/components/ui/flip-card";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -36,7 +37,7 @@ export default function Home() {
         <section id="kontakt" className="contact wrap" aria-labelledby="contact-title"><div><p className="eyebrow">03 / KONTAKT</p><h2 id="contact-title">Die nächste Show<br />beginnt mit einer Idee.</h2><p>Sie planen ein Event oder suchen technische Unterstützung? Erzählen Sie mir von Ihrem Vorhaben.</p></div><div className="contact-panel"><span className="service-number">FÜR DAS ERSTE GESPRÄCH</span><ul><li>Was ist geplant?</li><li>Wann und wo findet Ihr Event statt?</li><li>Welche Unterstützung brauchen Sie?</li></ul><p className="draft-note">Kontaktmöglichkeit folgt. Name, E-Mail und Telefonnummer werden noch ergänzt.</p></div></section>
         <ImpressionsCarousel />
       </main>
-      <footer className="wrap"><span>{site.name} / Planung · Video · Audio</span><span>Website-Entwurf · Impressum & Datenschutz folgen.</span></footer>
+      <SiteFooter />
     </>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { site } from "@/content/site";
 
 const sections = [
@@ -25,7 +26,7 @@ export function SiteHeader() {
         if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= height + 80) current = id;
       }
       // The final section can be shorter than the viewport.
-      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = "impressionen";
+      if (document.getElementById("impressionen") && window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = "impressionen";
       setActive(current);
     };
     const schedule = () => {
@@ -47,7 +48,7 @@ export function SiteHeader() {
   }, []);
 
   return <header className="fixed-header" ref={header}><div className="header wrap">
-    <a className="brand" href="#" aria-label={`${site.name} – Zur Startseite`}><Image className="brand-logo" src="/logo_gruen_weiss.png" alt={site.name} width={2172} height={724} sizes="(max-width: 760px) 240px, 270px" priority /></a>
-    <nav aria-label="Hauptnavigation">{sections.map(section => <a key={section.id} href={`#${section.id}`} aria-current={active === section.id ? "location" : undefined}>{section.label}</a>)}</nav>
+    <Link className="brand" href="/" aria-label={`${site.name} – Zur Startseite`}><Image className="brand-logo" src="/logo_gruen_weiss.png" alt={site.name} width={2172} height={724} sizes="(max-width: 760px) 240px, 270px" priority /></Link>
+    <nav aria-label="Hauptnavigation">{sections.map(section => <a key={section.id} href={`/#${section.id}`} aria-current={active === section.id ? "location" : undefined}>{section.label}</a>)}</nav>
   </div></header>;
 }
