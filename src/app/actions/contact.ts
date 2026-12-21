@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import nodemailer from "nodemailer";
 import { verifyCaptcha } from "@/lib/altcha";
+import { isValidEmail, MESSAGE_MIN_LENGTH } from "@/lib/contact-rules";
 
 export type ContactState = {
   status: "idle" | "success" | "error";
@@ -60,8 +61,8 @@ export async function sendContact(_previous: ContactState, formData: FormData): 
 
   const errors: ContactState["errors"] = {};
   if (!values.name) errors.name = "Bitte geben Sie Ihren Namen an.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
-  if (values.message.length < 10) errors.message = "Bitte beschreiben Sie Ihr Anliegen in ein paar Worten.";
+  if (!isValidEmail(values.email)) errors.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
+  if (values.message.length < MESSAGE_MIN_LENGTH) errors.message = "Bitte beschreiben Sie Ihr Anliegen in ein paar Worten.";
   if (!values.consent) errors.consent = "Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.";
   if (Object.keys(errors).length) return { status: "error", message: "Bitte prüfen Sie die markierten Felder.", errors, values };
 
