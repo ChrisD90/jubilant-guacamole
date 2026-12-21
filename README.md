@@ -50,16 +50,17 @@ Bedienung: Wischen/Scrollen, Vor-/Zurück-Buttons, direkte Bildauswahl sowie Pfe
 
 ## Kontaktformular
 
-Das Formular im Kontaktbereich verschickt Anfragen per SMTP an ein frei einstellbares Postfach (Server Action in `src/app/actions/contact.ts`, Formular in `src/components/contact-form.tsx`). Antworten gehen per „Antworten“ direkt an die anfragende Person (Reply-To).
+Das Formular öffnet sich als Popup (`src/components/contact-dialog.tsx`) über jeden Link oder Button mit dem Attribut `data-contact-open` – derzeit „Ihr Projekt besprechen“ im Hero und „Anfrage stellen“ im Kontaktbereich. Direktlink: `/#anfrage`. Es verschickt Anfragen per SMTP an ein frei einstellbares Postfach (Server Action in `src/app/actions/contact.ts`, Formular in `src/components/contact-form.tsx`). Antworten gehen per „Antworten“ direkt an die anfragende Person (Reply-To).
 
 Konfiguration über Umgebungsvariablen, Vorlage in `.env.example`:
 
 - `CONTACT_TO` – Empfänger-Postfach (mehrere mit Komma)
 - `CONTACT_FROM` – Absender, Adresse der eigenen Domain
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` – Zugang des Mail-Anbieters
+- `ALTCHA_HMAC_SECRET` – geheimer Schlüssel für das Captcha (`openssl rand -hex 32`)
 
 Lokal `.env.example` nach `.env.local` kopieren. Ohne SMTP-Konfiguration wird im Entwicklungsmodus die Nachricht nur im Server-Log ausgegeben; in Produktion erscheint eine Fehlermeldung.
 
-Schutz: Pflichtfeld-Prüfung auf dem Server, Einwilligungs-Checkbox mit Link zur Datenschutzerklärung, verstecktes Honeypot-Feld gegen Bots, Begrenzung auf 5 Anfragen pro IP in 10 Minuten (im Speicher, gilt pro Serverprozess).
+Schutz: Captcha (ALTCHA, selbst gehostet unter `/api/altcha`: Proof-of-Work im Browser, keine Drittanbieter, keine Cookies, keine Bildrätsel; jede Lösung gilt nur einmal), Pflichtfeld-Prüfung auf dem Server, Einwilligungs-Checkbox mit Link zur Datenschutzerklärung, verstecktes Honeypot-Feld gegen Bots, Begrenzung auf 5 Anfragen pro IP in 10 Minuten (im Speicher, gilt pro Serverprozess).
 
 Die Website braucht dafür einen Node.js-Server (`npm run build` + `npm start`, z. B. hinter nginx mit HTTPS); ein reiner Static Export reicht nicht.

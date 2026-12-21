@@ -2,11 +2,12 @@
 
 import { headers } from "next/headers";
 import nodemailer from "nodemailer";
+import { verifyCaptcha } from "@/lib/altcha";
 
 export type ContactState = {
   status: "idle" | "success" | "error";
   message?: string;
-  errors?: Partial<Record<"name" | "email" | "message" | "consent", string>>;
+  errors?: Partial<Record<"name" | "email" | "message" | "consent" | "captcha", string>>;
   values?: Record<string, string>;
 };
 
@@ -51,6 +52,7 @@ export async function sendContact(_previous: ContactState, formData: FormData): 
     phone: field(formData, "phone"),
     event: field(formData, "event"),
     message: field(formData, "message"),
+    consent: formData.get("consent") === "on" ? "on" : "",
   };
 
   // Honeypot: real visitors never see or fill this field.
@@ -60,8 +62,12 @@ export async function sendContact(_previous: ContactState, formData: FormData): 
   if (!values.name) errors.name = "Bitte geben Sie Ihren Namen an.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
   if (values.message.length < 10) errors.message = "Bitte beschreiben Sie Ihr Anliegen in ein paar Worten.";
-  if (formData.get("consent") !== "on") errors.consent = "Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.";
+  if (!values.consent) errors.consent = "Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.";
   if (Object.keys(errors).length) return { status: "error", message: "Bitte prüfen Sie die markierten Felder.", errors, values };
+
+  if (!(await verifyCaptcha(formData.get("altcha")))) {
+    return { status: "error", message: "Die Sicherheitsprüfung ist fehlgeschlagen. Bitte bestätigen Sie sie erneut.", errors: { captcha: "Bitte bestätigen Sie die Sicherheitsprüfung." }, values };
+  }
 
   const requestHeaders = await headers();
   const ip = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() || requestHeaders.get("x-real-ip") || "unknown";

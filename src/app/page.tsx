@@ -1,4 +1,4 @@
-import { ContactForm } from "@/components/contact-form";
+import { ContactDialog } from "@/components/contact-dialog";
 import { ImpressionsSection } from "@/components/impressions-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -17,7 +17,7 @@ export default function Home() {
             <p className="eyebrow"><span />{site.eyebrow}</p>
             <h1 id="hero-title">{site.title.split("\n").map(line => <span key={line}>{line}</span>)}</h1>
             <p className="intro">{site.description}</p>
-            <ButtonLink href="#kontakt">Ihr Projekt besprechen <span aria-hidden="true">↗</span></ButtonLink>
+            <ButtonLink href="#kontakt" data-contact-open>Ihr Projekt besprechen <span aria-hidden="true">↗</span></ButtonLink>
             <p className="hero-note">SYSTEMTECHNIK / BILDREGIE / STREAMING</p>
           </div>
           <div className="stage" role="img" aria-label="Abstrakte Bühnengrafik mit leuchtender Videowand">
@@ -35,10 +35,11 @@ export default function Home() {
           </div>
         </section>
         <section id="arbeitsfelder" className="fields wrap" aria-labelledby="fields-title"><div className="section-heading"><p className="eyebrow">02 / ARBEITSFELDER</p><div><h2 id="fields-title">Andere Bühne.<br />Derselbe Anspruch.</h2><p className="section-description">Vom Corporate Event bis zum Kartenturnier: Jedes Format hat eigene Anforderungen. Ich bringe die passende Perspektive mit.</p></div></div><div className="tile-grid">{site.fields.map(field => <FlipCard key={field.number} title={field.title} description={field.description} tags={field.tags} />)}</div><p className="fields-invitation">Ihr Format ist noch nicht dabei? <a className="text-link" href="#kontakt">Lassen Sie uns über Ihre Idee sprechen ↗</a></p></section>
-        <section id="kontakt" className="contact wrap" aria-labelledby="contact-title"><div><p className="eyebrow">03 / KONTAKT</p><h2 id="contact-title">Die nächste Show<br />beginnt mit einer Idee.</h2><p>Sie planen ein Event oder suchen technische Unterstützung? Erzählen Sie mir von Ihrem Vorhaben.</p></div><ContactForm /></section>
+        <section id="kontakt" className="contact wrap" aria-labelledby="contact-title"><div><p className="eyebrow">03 / KONTAKT</p><h2 id="contact-title">Die nächste Show<br />beginnt mit einer Idee.</h2><p>Sie planen ein Event oder suchen technische Unterstützung? Erzählen Sie mir von Ihrem Vorhaben.</p></div><div className="contact-panel"><span className="service-number">FÜR DAS ERSTE GESPRÄCH</span><ul><li>Was ist geplant?</li><li>Wann und wo findet Ihr Event statt?</li><li>Welche Unterstützung brauchen Sie?</li></ul><ButtonLink href="#kontakt" data-contact-open>Anfrage stellen <span aria-hidden="true">↗</span></ButtonLink></div></section>
         <ImpressionsSection />
       </main>
       <SiteFooter />
+      <ContactDialog />
     </>
   );
 }

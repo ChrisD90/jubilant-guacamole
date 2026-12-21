@@ -9,8 +9,10 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "altcha": "^3.9.1",
+    "altcha-lib": "^2.10.0",
     "next": "16.4.3",
-    "nodemailer": "^7.0.13",
+    "nodemailer": "^10.6.10",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
