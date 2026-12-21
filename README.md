@@ -40,6 +40,26 @@ Cloud-Aufgaben verwenden den bestehenden Checkout; kein zusätzliches Git-Worktr
 
 ## Impressionen
 
-Das Karussell am Seitenende verwendet `src/content/impressions.ts`. Dort Bildpfad, Alternativtext, Titel und Beschriftung pflegen. Eigene freigegebene Fotos können unter `public/impressionen/` abgelegt werden. Die SVG-Dateien sind grafische Platzhalter, keine Projektreferenzen. Nach dem Ersetzen den Platzhalterhinweis in `src/components/impressions-carousel.tsx` anpassen.
+Fotos einfach nach `public/impressionen/` legen (jpg, png, webp, avif, gif, svg). Sie erscheinen automatisch im Karussell, sortiert nach Dateiname – Reihenfolge also per Präfix steuern, z. B. `01-buehne.jpg`, `02-regie.jpg`. Der Titel wird aus dem Dateinamen gebildet (`01-hauptversammlung-2025.jpg` → „Hauptversammlung 2025“).
+
+Optional lassen sich Titel, Bildunterschrift und Alternativtext pro Datei in `src/content/impressions.ts` (`impressionTexts`) festlegen – für Barrierefreiheit empfohlen. Solange der Ordner leer ist, werden die grafischen Platzhalter aus `public/impressionen-platzhalter/` mit Hinweis angezeigt.
+
+Wichtig: Der Ordner wird beim Build gelesen. Nach dem Hinzufügen oder Entfernen von Fotos `npm run build` ausführen und den Server neu starten (gehört ohnehin zu jedem Deployment). Fotos vorher auf Webgröße bringen (ca. 2400 px Breite reichen); Next.js liefert sie automatisch in passenden Größen und Formaten aus.
 
 Bedienung: Wischen/Scrollen, Vor-/Zurück-Buttons, direkte Bildauswahl sowie Pfeiltasten, Home und End im fokussierten Bildbereich. Kein automatischer Bildwechsel.
+
+## Kontaktformular
+
+Das Formular im Kontaktbereich verschickt Anfragen per SMTP an ein frei einstellbares Postfach (Server Action in `src/app/actions/contact.ts`, Formular in `src/components/contact-form.tsx`). Antworten gehen per „Antworten“ direkt an die anfragende Person (Reply-To).
+
+Konfiguration über Umgebungsvariablen, Vorlage in `.env.example`:
+
+- `CONTACT_TO` – Empfänger-Postfach (mehrere mit Komma)
+- `CONTACT_FROM` – Absender, Adresse der eigenen Domain
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` – Zugang des Mail-Anbieters
+
+Lokal `.env.example` nach `.env.local` kopieren. Ohne SMTP-Konfiguration wird im Entwicklungsmodus die Nachricht nur im Server-Log ausgegeben; in Produktion erscheint eine Fehlermeldung.
+
+Schutz: Pflichtfeld-Prüfung auf dem Server, Einwilligungs-Checkbox mit Link zur Datenschutzerklärung, verstecktes Honeypot-Feld gegen Bots, Begrenzung auf 5 Anfragen pro IP in 10 Minuten (im Speicher, gilt pro Serverprozess).
+
+Die Website braucht dafür einen Node.js-Server (`npm run build` + `npm start`, z. B. hinter nginx mit HTTPS); ein reiner Static Export reicht nicht.

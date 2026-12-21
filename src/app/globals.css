@@ -57,3 +57,23 @@ body{padding-top:var(--header-height)}
 .legal section p{color:var(--muted);font-size:14px;line-height:1.85;margin:0 0 12px}
 .footer-links{display:flex;gap:20px;font-size:10px}
 .footer-links a:hover{color:var(--accent)}
+
+/* Kontaktformular */
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.contact-form .service-number{margin-bottom:4px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact-form label{display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--muted);min-width:0}
+.contact-form input:not([type=checkbox]),.contact-form textarea{width:100%;font:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:11px 12px}
+.contact-form textarea{resize:vertical;min-height:120px}
+.contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.contact-form [aria-invalid=true]{border-color:#ff8a7a}
+.field-error{color:#ff8a7a;font-size:12px}
+.form-consent{flex-direction:row!important;align-items:flex-start;line-height:1.6}
+.form-consent input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex-shrink:0}
+.form-consent .text-link{padding:0;font-size:inherit}
+.form-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form-message{margin:0;padding:10px 14px;border-left:2px solid #ff8a7a;color:var(--text);font-size:13px}
+.contact-form .button-link{align-self:flex-start;border:0;cursor:pointer;margin-top:4px}
+.contact-form .button-link:disabled{opacity:.6;cursor:progress;transform:none}
+.contact-success p{color:var(--text);font-size:15px;line-height:1.7;margin:16px 0 0}
+@media(max-width:760px){.form-row{grid-template-columns:1fr}}

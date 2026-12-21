@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { impressions } from "@/content/impressions";
+import type { Impression } from "@/content/impressions";
 import styles from "./impressions-carousel.module.css";
 
-export function ImpressionsCarousel() {
+export function ImpressionsCarousel({ impressions, placeholder }: { impressions: Impression[]; placeholder: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -27,7 +27,7 @@ export function ImpressionsCarousel() {
         }}>
         {impressions.map((item, index) => <figure className={styles.slide} key={item.src} role="group" aria-roledescription="Bild" aria-label={`${index + 1} von ${impressions.length}: ${item.title}`}>
           <div className={styles.image}><Image src={item.src} alt={item.alt} fill sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1280px) calc(100vw - 96px), 1184px" /></div>
-          <figcaption className={styles.caption}><span>{item.title}</span><span>{item.caption}</span></figcaption>
+          <figcaption className={styles.caption}><span>{item.title}</span>{item.caption && <span>{item.caption}</span>}</figcaption>
         </figure>)}
       </div>
       <div className={styles.controls}>
@@ -36,6 +36,6 @@ export function ImpressionsCarousel() {
         <span className={styles.counter} aria-live="polite" aria-atomic="true">{String(active + 1).padStart(2, "0")} / {String(impressions.length).padStart(2, "0")}</span>
       </div>
     </div>
-    <p className={styles.note}>Grafische Platzhalter – eigene Eventfotos folgen.</p>
+    {placeholder && <p className={styles.note}>Grafische Platzhalter – eigene Eventfotos folgen.</p>}
   </section>;
 }

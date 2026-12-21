@@ -17,7 +17,7 @@ export const privacy = [
   { heading: "2. Verantwortliche Stelle", paragraphs: ["Vorname Nachname · EvenTHpixel, Musterstraße 1, 12345 Musterstadt, kontakt@example.com", loremShort] },
   { heading: "3. Hosting", paragraphs: [lorem] },
   { heading: "4. Server-Logfiles", paragraphs: [lorem, loremShort] },
-  { heading: "5. Kontaktaufnahme", paragraphs: [lorem] },
+  { heading: "5. Kontaktformular und E-Mail-Kontakt", paragraphs: [lorem] },
   { heading: "6. Ihre Rechte", paragraphs: [loremShort, lorem] },
   { heading: "7. Änderungen dieser Datenschutzerklärung", paragraphs: [loremShort] },
 ] as const;
