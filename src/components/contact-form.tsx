@@ -2,7 +2,7 @@
 
 import type {} from "altcha/types/react";
 import Link from "next/link";
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { sendContact, type ContactState } from "@/app/actions/contact";
 
 const initialState: ContactState = { status: "idle" };
@@ -16,12 +16,20 @@ export function ContactForm({ onSuccess, onClose }: { onSuccess: () => void; onC
 
   const captchaStarted = useRef(false);
 
+  const [captchaVerified, setCaptchaVerified] = useState(false);
+
   useEffect(() => {
-    void import("altcha").then(() => import("altcha/i18n/de"));
+    const widget = captcha.current;
+    const onStateChange = (event: Event) => setCaptchaVerified((event as CustomEvent<{ state: string }>).detail?.state === "verified");
+    let active = true;
+    void import("altcha").then(() => import("altcha/i18n/de")).then(() => {
+      if (active) widget?.addEventListener("statechange", onStateChange);
+    });
+    return () => { active = false; widget?.removeEventListener("statechange", onStateChange); };
   }, []);
 
   // Solve the captcha in the background once the visitor starts typing, not on any focus
-  // (e.g. the privacy link). If it is not done yet, the widget finishes it on submit.
+  // (e.g. the privacy link). Visitors can also start it by ticking the captcha box.
   function startCaptcha(event: React.FormEvent<HTMLFormElement>) {
     const target = event.target as HTMLElement;
     if (captchaStarted.current || !target.matches("input[type=text], input:not([type]), input[type=email], input[type=tel], textarea")) return;
@@ -65,10 +73,11 @@ export function ContactForm({ onSuccess, onClose }: { onSuccess: () => void; onC
     <label className="form-consent"><input type="checkbox" name="consent" required defaultChecked={values.consent === "on"} aria-invalid={!!errors.consent} aria-describedby={described("consent")} /><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Details in der <Link className="text-link" href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung<span className="sr-only"> (öffnet in neuem Tab)</span></Link>. *</span></label>
     {error("consent")}
     <div className="form-captcha">
-      <altcha-widget ref={captcha} challenge="/api/altcha" auto="onsubmit" language="de" suppressHydrationWarning />
+      <altcha-widget ref={captcha} challenge="/api/altcha" auto="off" language="de" suppressHydrationWarning />
       {error("captcha")}
     </div>
     {state.status === "error" && <p className="form-message" role="alert">{state.message}</p>}
-    <button className="button-link" type="submit" disabled={pending}>{pending ? "Wird gesendet …" : "Anfrage senden"} <span aria-hidden="true">↗</span></button>
+    <button className="button-link" type="submit" disabled={pending || !captchaVerified} aria-describedby={captchaVerified ? undefined : "contact-submit-hint"}>{pending ? "Wird gesendet …" : "Anfrage senden"} <span aria-hidden="true">↗</span></button>
+    {!captchaVerified && !pending && <p className="form-hint" id="contact-submit-hint">Senden ist möglich, sobald die Sicherheitsprüfung bestätigt ist.</p>}
   </form>;
 }

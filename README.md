@@ -50,7 +50,7 @@ Bedienung: Wischen/Scrollen, Vor-/Zurück-Buttons, direkte Bildauswahl sowie Pfe
 
 ## Kontaktformular
 
-Das Formular öffnet sich als Popup (`src/components/contact-dialog.tsx`) über jeden Link oder Button mit dem Attribut `data-contact-open` – derzeit „Ihr Projekt besprechen“ im Hero und „Anfrage stellen“ im Kontaktbereich. Direktlink: `/#anfrage`. Es verschickt Anfragen per SMTP an ein frei einstellbares Postfach (Server Action in `src/app/actions/contact.ts`, Formular in `src/components/contact-form.tsx`). Antworten gehen per „Antworten“ direkt an die anfragende Person (Reply-To). Der Datenschutz-Link im Formular öffnet einen neuen Tab, damit Eingaben erhalten bleiben. Das Captcha rechnet im Hintergrund, sobald in ein Feld getippt wird, spätestens beim Absenden.
+Das Formular öffnet sich als Popup (`src/components/contact-dialog.tsx`) über jeden Link oder Button mit dem Attribut `data-contact-open` – derzeit „Ihr Projekt besprechen“ im Hero und „Anfrage stellen“ im Kontaktbereich. Direktlink: `/#anfrage`. Es verschickt Anfragen per SMTP an ein frei einstellbares Postfach (Server Action in `src/app/actions/contact.ts`, Formular in `src/components/contact-form.tsx`). Antworten gehen per „Antworten“ direkt an die anfragende Person (Reply-To). Der Datenschutz-Link im Formular öffnet einen neuen Tab, damit Eingaben erhalten bleiben. Das Captcha rechnet im Hintergrund, sobald in ein Feld getippt wird (oder per Klick auf das Captcha-Kästchen); „Anfrage senden“ bleibt gesperrt, bis es bestätigt ist.
 
 Konfiguration über Umgebungsvariablen, Vorlage in `.env.example`:
 

@@ -74,7 +74,8 @@ body{padding-top:var(--header-height)}
 .form-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .form-message{margin:0;padding:10px 14px;border-left:2px solid #ff8a7a;color:var(--text);font-size:13px}
 .contact-form .button-link{align-self:flex-start;border:0;cursor:pointer;margin-top:4px}
-.contact-form .button-link:disabled{opacity:.6;cursor:progress;transform:none}
+.contact-form .button-link:disabled{opacity:.45;cursor:not-allowed;transform:none;background:var(--accent)}
+.form-hint{margin:-6px 0 0;color:var(--muted);font-size:12px}
 .contact-success p{color:var(--text);font-size:15px;line-height:1.7;margin:16px 0 8px}
 .form-captcha{display:flex;flex-direction:column;gap:7px;--altcha-color-base:var(--bg);--altcha-color-text:var(--text);--altcha-color-border:var(--line);--altcha-color-border-focus:var(--accent);--altcha-color-active:var(--accent);--altcha-border-radius:4px;--altcha-max-width:100%}
 /* Popup */
