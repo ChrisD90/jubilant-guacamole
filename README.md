@@ -22,7 +22,9 @@ npm start
 
 ## Struktur
 
-- `src/content/site.ts`: zentrale Unternehmensinhalte
+- `src/content/site.ts`: Name und Texte im Kopfbereich
+- `src/content/faehigkeiten.json`: Kacheln unter „01 / Fähigkeiten“
+- `src/content/arbeitsfelder.json`: Kacheln unter „02 / Arbeitsfelder“
 - `src/components/ui/`: wiederverwendbare UI-Bausteine
 - `src/app/page.tsx`: Startseite
 - `src/app/globals.css`: Farben, Typografie, responsive Gestaltung
@@ -37,6 +39,28 @@ Uiverse-Elemente können einzeln als React-/Tailwind-Komponenten nach `src/compo
 Firmenname/Logo, Kontaktdaten, konkrete Leistungen, freigegebene Projektbilder und Referenzen ergänzen. Anschließend Impressum, Datenschutz und finale Metadaten erstellen. Suchmaschinenindexierung ist im Entwurf deaktiviert und muss vor Veröffentlichung bewusst aktiviert werden. Kein Kontaktformular oder Backend eingerichtet; dafür später Versanddienst und Datenschutzanforderungen festlegen.
 
 Cloud-Aufgaben verwenden den bestehenden Checkout; kein zusätzliches Git-Worktree nötig.
+
+## Kacheln (Fähigkeiten und Arbeitsfelder)
+
+Jede Kachel ist ein Eintrag in der JSON-Datei; Reihenfolge in der Datei = Reihenfolge auf der Seite. Eintrag hinzufügen, ändern oder löschen genügt.
+
+`src/content/faehigkeiten.json`:
+
+```json
+[
+  { "titel": "Planung, Konzeption & Beratung", "text": "Welche Technik braucht Ihre Idee? …" }
+]
+```
+
+`src/content/arbeitsfelder.json` – zusätzlich `tags` (Liste, darf leer sein):
+
+```json
+[
+  { "titel": "Sport-Events", "text": "Live-Zuspielung, Sponsoren-Animationen …", "tags": ["LED-Banden", "Zuspielung"] }
+]
+```
+
+Fehlt `titel` oder `text` oder ist die Datei fehlerhaft, bricht `npm run build` mit einer Meldung ab, die Datei und Eintrag nennt.
 
 ## Bilder im Hero-Karussell
 

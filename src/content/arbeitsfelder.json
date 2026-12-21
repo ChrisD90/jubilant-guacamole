@@ -1,0 +1,49 @@
+[
+  {
+    "titel": "Industrie & Corporate",
+    "text": "Produktpräsentationen, Hauptversammlungen und interne Tagungen. Ein professioneller visueller Rahmen für Ihre Marke und Ihre Botschaft.",
+    "tags": [
+      "IT & Chemie",
+      "DAX-Unternehmen",
+      "Agrarwirtschaft"
+    ]
+  },
+  {
+    "titel": "Kongresse & Messen",
+    "text": "Wechselnde Speaker, komplexe Signalwege und lange Veranstaltungstage. Flexible Medientechnik für Fachkongresse, Messestände und Präsentationen.",
+    "tags": [
+      "Finanzen & Automotive",
+      "HR & Recruiting",
+      "Sanitär & Wohnen"
+    ]
+  },
+  {
+    "titel": "Sport-Events",
+    "text": "Live-Zuspielung, Sponsoren-Animationen und Spielstandsgrafiken. Erfahrung mit LED-Banden und Medientechnik in der Basketball- und Frauen-Fußballbundesliga.",
+    "tags": [
+      "LED-Banden",
+      "Zuspielung",
+      "Bundesliga"
+    ]
+  },
+  {
+    "titel": "Gaming & E-Sports",
+    "text": "Dynamische Action auf den Screens und im Stream. Bildübertragung für Turniere mit hohen Anforderungen an Latenz, Framerate und Signalqualität.",
+    "tags": [
+      "League of Legends",
+      "Turniere",
+      "Live-Streaming"
+    ]
+  },
+  {
+    "titel": "Trading Card Games",
+    "text": "Jeder Spielzug im Blick: Top-Down-Kameras, Punkte-Overlays und Bildregie machen auch die Details auf dem Spieltisch für das Publikum sichtbar.",
+    "tags": [
+      "Pokémon",
+      "Magic: The Gathering",
+      "Yu-Gi-Oh!",
+      "One Piece",
+      "Lorcana"
+    ]
+  }
+]

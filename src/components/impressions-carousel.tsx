@@ -17,7 +17,7 @@ export function ImpressionsCarousel({ impressions, placeholder }: { impressions:
   }
 
   return <section id="impressionen" className={`wrap ${styles.section}`} aria-labelledby="impressions-title">
-    <div className="section-heading"><p className="eyebrow">04 / IMPRESSIONEN</p><div><h2 id="impressions-title">Ein Blick.<br />Mitten ins Geschehen.</h2><p className="section-description">Bühne, Regie und Live-Momente im Bild.</p></div></div>
+    <div className="section-heading"><p className="eyebrow section-label">04 / IMPRESSIONEN</p><div><h2 id="impressions-title">Ein Blick.<br />Mitten ins Geschehen.</h2><p className="section-description">Bühne, Regie und Live-Momente im Bild.</p></div></div>
     <div className={styles.carousel} role="region" aria-roledescription="Karussell" aria-label="Event-Impressionen">
       <div className={styles.track} ref={track} tabIndex={0} aria-label="Bilder – mit Pfeiltasten oder Wischen wechseln"
         onScroll={event => { const el = event.currentTarget; setActive(Math.round(el.scrollLeft / el.clientWidth)); }}
